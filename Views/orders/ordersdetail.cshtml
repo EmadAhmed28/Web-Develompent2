@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewData["Title"] = "ordersdetail";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+
+@model IEnumerable<finalProject.Models.orders>
+
+
+<h1>ordersdetail</h1>
+
+<p>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.custname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.total)
+            </th>
+            <th>Details</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.custname)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.total)
+                </td>
+
+                <td>
+                    <a asp-action="Orderline" asp-route-orid="@item.Id">View</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

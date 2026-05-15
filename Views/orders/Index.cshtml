@@ -1,0 +1,47 @@
+﻿@model IEnumerable<finalProject.report>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Order Report</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(Model => Model.custname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(Model => Model.total)
+            </th>
+            <th></th>
+        </tr>
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.custname)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.total)
+                </td>
+
+                <td>
+                    <a asp-action="ordersdetail" asp-route-custname="@item.custname">views</a>
+                </td>
+            </tr>
+
+
+
+        }
+
+
+    </tbody>
+    </thead>
+</table>
+﻿
+

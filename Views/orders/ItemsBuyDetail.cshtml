@@ -1,0 +1,285 @@
+﻿@model finalProject.Models.items
+@{
+    ViewData["Title"] = "Item Details";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+       
+        body {
+            background-color: #1a222e; 
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-top: 30px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+     
+        .details-box {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #242e3d; 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #3a4b61;
+            position: relative;
+            overflow: hidden;
+        }
+
+            
+            .details-box::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #007bff, #00c3ff);
+            }
+
+            .details-box h4 {
+                text-align: center;
+                color: #fff;
+                font-size: 24px;
+                margin-bottom: 30px;
+                font-weight: bold;
+                border-bottom: 1px solid #3a4b61;
+                padding-bottom: 15px;
+            }
+
+       
+        dl.row {
+            align-items: center;
+        }
+
+        dt {
+            color: #00c3ff; 
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        dd {
+            color: #e0e0e0;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        
+        img.details-img {
+            display: block;
+            margin: 10px auto 30px auto;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid #3a4b61;
+            transition: transform 0.3s ease;
+        }
+
+            img.details-img:hover {
+                transform: scale(1.02);
+                border-color: #00c3ff;
+            }
+
+        
+        .buy-form {
+            background-color: #1a222e;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #3a4b61;
+        }
+
+            .buy-form label {
+                color: #ccc;
+                font-weight: normal;
+                margin-bottom: 8px;
+            }
+
+        
+        .form-control {
+            background-color: #242e3d;
+            border: 1px solid #3a4b61;
+            color: white;
+            border-radius: 5px;
+            height: 45px;
+        }
+
+            .form-control:focus {
+                background-color: #2b3647;
+                border-color: #00c3ff;
+                color: white;
+                box-shadow: none;
+            }
+
+       
+        .btn-success {
+            width: 100%;
+            height: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            background: linear-gradient(45deg, #28a745, #218838);
+            border: none;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+            }
+
+            .btn-success:disabled {
+                background: #555;
+                cursor: not-allowed;
+                transform: none;
+                box-shadow: none;
+            }
+
+       
+        #tot {
+            font-size: 20px;
+            margin-top: 15px;
+            color: #00ffb3; 
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #errorMsg {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #ff6b6b !important; 
+            text-align: center;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Buy Item</h1>
+
+    <div class="details-box">
+
+        <h4>@Model.name Details</h4>
+
+        <div class="row">
+            <div class="col-md-6">
+                <img src="~/images/@Model.imgfile" class="details-img" alt="@Model.name" onerror="this.src='/images/default.jpg'" />
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">Price:</dt>
+                    <dd class="col-sm-8">@Model.price ⃁</dd>
+
+                    <dt class="col-sm-4">Discount:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.discount == "yes")
+                        {
+                            <span style="color:#00ffb3">Yes</span>
+                        }
+                        else
+                        {
+                            <span style="color:#ccc">No</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Category:</dt>
+                    <dd class="col-sm-8">
+                        @{
+                            var categoryName = Model.category switch
+                            {
+                                1 => "Pick Up",
+                                2 => "Sedan",
+                                3 => "SUV",                            
+                                _ => "General"
+                            };
+                        }
+                        @categoryName
+                    </dd>
+
+                    <dt class="col-sm-4">Stock:</dt>
+                    <dd class="col-sm-8">@Model.quantity Units</dd>
+                </dl>
+
+                <form asp-action="cartadd" method="post" class="buy-form">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" id="stockQty" value="@Model.quantity" />
+
+                    <div class="form-group">
+                        <label for="quantity">Enter Quantity:</label>
+                        <input name="quantity" id="qu" type="number" min="1" class="form-control" placeholder="1" onkeyup="getTotalAndValidate()" onchange="getTotalAndValidate()" />
+                    </div>
+
+                    <p id="tot">Total: 0.00 SR</p>
+                    <p id="errorMsg"></p>
+
+                    <input type="submit" id="buyBtn" value="Add to Cart" class="btn btn-success" disabled />
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @section scripts {
+        <script>
+            function getTotalAndValidate() {
+                let quantityInput = document.getElementById('qu').value;
+                
+                let price = parseFloat('@Model.price');
+                let availableStock = parseInt(document.getElementById('stockQty').value);
+
+               
+                let hasDiscount = '@Model.discount'.toLowerCase() === "yes";
+                let discount = hasDiscount ? 0.9 : 1;
+
+                let total = 0;
+                let errorMsg = "";
+                let btn = document.getElementById('buyBtn');
+
+                if (quantityInput && !isNaN(quantityInput) && quantityInput > 0) {
+                    let quantity = parseInt(quantityInput);
+
+                    if (quantity > availableStock) {
+                        errorMsg = "Quantity exceeds available stock (" + availableStock + ")";
+                        btn.disabled = true;
+                        total = 0;
+                    } else {
+                        total = quantity * price * discount;
+                        btn.disabled = false;
+                    }
+                } else {
+                    
+                    if(quantityInput.length > 0) errorMsg = "Please enter a valid quantity (1 or more).";
+                    btn.disabled = true;
+                }
+
+                document.getElementById('tot').innerHTML = "Total = " + total.toFixed(2) + " ⃁";
+                document.getElementById('errorMsg').innerHTML = errorMsg;
+            }
+        </script>
+    }
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "MyOrder";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  
+    body {
+        background-color: #1a222e;
+        font-family: 'Roboto', sans-serif;
+        color: white;
+    }
+
+    
+    .order-box {
+        max-width: 900px;
+        margin: 50px auto;
+        background-color: #242e3d; 
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border-top: 5px solid #007bff; 
+    }
+
+    h1 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 40px;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 28px;
+    }
+
+   
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 15px; 
+    }
+
+        .custom-table thead th {
+            color: #00c3ff; 
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            padding: 10px;
+            text-align: center;
+            border: none;
+        }
+
+       
+        .custom-table tbody tr {
+            background-color: #1a222e; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+            .custom-table tbody tr:hover {
+                transform: scale(1.02); 
+                background-color: #2b3647;
+            }
+
+        .custom-table td {
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            border: none;
+            vertical-align: middle;
+        }
+
+            
+            .custom-table td:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .custom-table td:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+   
+    .btn-view {
+        background: linear-gradient(to right, #007bff, #0056b3);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+        .btn-view:hover {
+            background: linear-gradient(to right, #0056b3, #004494);
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+   
+    .price-text {
+        color: #00ffb3;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+
+<div class="order-box">
+    <h1>My Purchase History</h1>
+
+    @model IEnumerable<finalProject.Models.orders>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.custname)</th>
+                <th>@Html.DisplayNameFor(model => model.total)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight: 500;">@item.custname</td>
+
+                    <td class="price-text">
+                        @item.total <span style="font-size:12px; color:#ccc;">⃁</span>
+                    </td>
+
+                    <td>
+                        <a asp-action="Orderline" asp-route-orid="@item.Id" class="btn-view">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,207 @@
+﻿@model IEnumerable<finalProject.Models.items>
+
+@{
+    ViewData["Title"] = "Catalogue";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    
+    body {
+        background-color: #1a222e; 
+        font-family: 'Roboto', sans-serif;
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 30px;
+        margin-bottom: 10px;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #fff;
+    }
+
+ 
+    .section-underline {
+        width: 60px;
+        height: 4px;
+        background-color: #d35400; 
+        margin: 0 auto 40px auto;
+        border-radius: 2px;
+    }
+
+    .items-grid {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px; 
+        padding-bottom: 50px;
+    }
+
+   
+    .item-card {
+        background-color: white;
+        width: 280px; 
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+      
+        .item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+   
+    .card-header-custom {
+        background-color: #0f141a; 
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    
+    .card-body-custom {
+        padding: 15px;
+        text-align: center;
+        flex-grow: 1; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+    }
+
+        .card-body-custom img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain; 
+            border-radius: 5px;
+        }
+
+    
+    .card-footer-custom {
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #eee;
+    }
+
+    .btn-buy {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        text-align: center;
+        background: linear-gradient(to right, #007bff, #0056b3); 
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .btn-buy:hover {
+            background: linear-gradient(to right, #0056b3, #004494);
+            color: white;
+            text-decoration: none;
+        }
+
+    .search-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .search-input, .filter-select {
+        padding: 10px 15px;
+        border-radius: 25px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .search-input {
+        width: 300px;
+    }
+
+    .filter-select {
+        width: 150px;
+        cursor: pointer;
+        color: #333;
+    }
+
+    .btn-search {
+        padding: 10px 25px;
+        border-radius: 25px;
+        border: none;
+        background-color: #d35400; 
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+        .btn-search:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container-fluid">
+
+    <h1>Ford Catalogue</h1>
+    <div class="section-underline"></div>
+   
+
+    <form asp-action="CatalogueBuy" method="get" class="search-container">
+        <input type="text" name="searchString" class="search-input"
+               placeholder="Search by car name..." value="@ViewData["CurrentFilter"]" />
+
+        <select name="category" class="filter-select">
+            <option value="0">All Categories</option>
+            <option value="1">Pick Up</option>
+            <option value="2">Sedan</option>
+            <option value="3">SUV</option>
+        </select>
+
+        <button type="submit" class="btn-search">Search</button>
+    </form>
+    <div class="items-grid">
+        @foreach (var item in Model)
+        {
+            <div class="item-card">
+                <div class="card-header-custom">
+                    @item.name
+                </div>
+
+                <div class="card-body-custom">
+                    <img src="~/images/@item.imgfile" alt="@item.name" onerror="this.src='/images/default.jpg'" />
+                </div>
+
+                <div class="card-footer-custom" style="display: flex; gap: 10px;">
+                    <a asp-action="itemsBuyDetail" asp-route-id="@item.Id" class="btn-buy" style="flex: 1;">
+                        Buy Now
+                    </a>
+
+                    <a asp-action="AddToFav" asp-route-id="@item.Id" class="btn-buy" style="background: #e74c3c; width: 50px; flex: none;">
+                        ❤
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

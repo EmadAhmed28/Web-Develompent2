@@ -1,0 +1,82 @@
+﻿
+@{
+    ViewData["Title"] = "AddAdmin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: url('/images/darkhor.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        
+        background-position: center;
+    }
+
+    .form-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 400px;
+        margin: 50px auto;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: bold;
+    }
+
+    .btn:hover {
+        background-color: #218838;
+    }
+
+    .alert {
+        text-align: center;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Add Admin</h2>
+    <form method="post" onsubmit="return validatePassword()">
+        <div class="form-group">
+            <label for="name">Username</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your username" required />
+        </div>
+
+        <div class="form-group">
+            <label for="pass">Password</label>
+            <input type="password" class="form-control" id="pass" name="pass" placeholder="Enter your password" required />
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPass">Confirm Password</label>
+            <input type="password" class="form-control" id="confirmPass" name="confirmPass" placeholder="Enter your password" required />
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    @if (ViewData["Message"] != null)
+    {
+        <div class="alert alert-info mt-3">@ViewData["Message"]</div>
+    }
+</div>
+
+<script>
+    function validatePassword() {
+        var password = document.getElementById("pass").value;
+        var confirmPassword = document.getElementById("confirmPass").value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return false;
+        }
+        return true;
+    }
+</script>

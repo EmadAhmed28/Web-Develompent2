@@ -1,0 +1,217 @@
+﻿@model IEnumerable<finalProject.Models.items>
+
+@{
+    ViewData["Title"] = "customerHome";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<h1>customerHome</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SH Cars Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #1a222e; 
+            color: white;
+        }
+
+       
+        .navbar {
+            background-color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            background-color: #000;
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-right: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+       
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        
+        .welcome-banner {
+            background: linear-gradient(to right, #6c757d, #495057);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .shop-header {
+            background-color: #0f141a;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .section-title {
+            color: #d35400;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .section-underline {
+            width: 40px;
+            height: 3px;
+            background-color: #d35400;
+            margin: 0 auto 40px auto;
+        }
+
+       
+        .items-grid {
+            display: flex;
+            justify-content: center; 
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .item-card {
+            background-color: white;
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+      
+        .card-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            
+            background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=500&q=60');
+            background-size: cover;
+            background-position: center;
+        }
+
+       
+            .card-header span {
+                z-index: 2;
+                text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            }
+
+        .card-body {
+            padding: 15px;
+        }
+
+            .card-body img {
+                width: 100%;
+                height: auto;
+                border-radius: 5px;
+            }
+
+        .card-footer {
+            padding: 15px;
+            color: #3498db;
+            font-weight: bold;
+            cursor: pointer;
+            border-top: 1px solid #eee;
+        }
+
+            .card-footer:hover {
+                background-color: #f9f9f9;
+            }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="welcome-banner">
+            Welcome... @ViewData["name"]
+        </div>
+
+        <div class="shop-header">
+            <img src="/images/logo.jpg" width="90" height="90" style="border-radius: 50%; vertical-align: middle; margin-right: 10px;">
+        </div>
+
+        <div class="section-title">OUR DISCOUNT ITEMS</div>
+        <div class="section-underline"></div>
+
+        <div class="items-grid">
+
+            @foreach (var item in Model)
+            {
+                <div class="item-card">
+                    <div class="card-header">
+                        <span>@item.name</span>
+                    </div>
+
+                    <div class="card-body">
+                        <img src="/images/@item.imgfile" alt="Car" onerror="this.src='/images/default.jpg'">
+                    </div>
+
+                    <div class="card-footer">
+                        <a asp-action="ItemsBuyDetail" asp-controller="orders" asp-route-id="@item.Id">More Details</a>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</body>
+</html>
+</html>

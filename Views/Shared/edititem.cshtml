@@ -1,0 +1,97 @@
+﻿@model finalProject.Models.items
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+
+<div class="modal fade" id="editModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Item</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <form asp-action="Edit" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <input type="hidden" asp-for="Id" />
+
+                            <input type="hidden" asp-for="imgfile" />
+
+                            <div class="form-group">
+                                <label asp-for="name" class="control-label"></label>
+                                <input asp-for="name" class="form-control" />
+                                <span asp-validation-for="name" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="description" class="control-label"></label>
+                                <input asp-for="description" class="form-control" />
+                                <span asp-validation-for="description" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="price" class="control-label"></label>
+                                <input asp-for="price" class="form-control" />
+                                <span asp-validation-for="price" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="discount" class="control-label"></label>
+                                <div class="checkbox">
+                                    <label> <input type="radio" asp-for="discount" value="yes" /> Yes</label>
+                                </div>
+                                <div class="checkbox">
+                                    <label> <input type="radio" asp-for="discount" value="no" />No</label>
+                                </div>
+                                <span asp-validation-for="discount" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label">Catagory</label>
+                                <select class="form-control" asp-for="category">
+                                    <option value="0">Please select</option>
+                                    <option value="1">Pick Up</option>
+                                    <option value="2">Sedan</option>
+                                    <option value="3">SUV</option>
+                                </select>
+                                <span asp-validation-for="category" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="quantity" class="control-label"></label>
+                                <input asp-for="quantity" class="form-control" />
+                                <span asp-validation-for="quantity" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group text-center">
+                                <label>Current Picture:</label><br />
+                                <img src="~/images/@Model.imgfile" height="100" style="border-radius:5px;" />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label">Change Pic (Optional)</label>
+                                <input type="file" class="form-control" name="file" />
+                            </div>
+
+                            <div class="form-group">
+                                <input type="submit" value="Save Changes" class="btn btn-primary btn-block" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
